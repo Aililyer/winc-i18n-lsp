@@ -15,6 +15,21 @@
 
 ## 安装步骤
 
+### 方式一：AI Agent 一键安装（推荐）
+
+直接复制下面这段提示词发给你的 AI 编程助手（Antigravity / Claude Code / Codex / Cursor 等），即可自动完成安装与并行配置：
+
+```text
+请帮我安装并配置 Winc 插件 winc-i18n-hint（https://github.com/Aililyer/winc-i18n-hint）：
+1. 检查本机 Node.js 版本（需 >= 18），执行 `npm install -g github:Aililyer/winc-i18n-hint`，并验证 `winc-i18n-hint-lsp` 已在 PATH 中可用。
+2. 找到本机 Winc 配置文件（Windows: %APPDATA%\winc\config.json，macOS: ~/Library/Application Support/winc/config.json，Linux: ~/.config/winc/config.json），先备份原内容再做最小化更新：
+   - 开启 `lsp.enabled = true` 与 `lsp.inlayHints = true`；
+   - 在 `lsp.commands` 中为 `vue`、`typescript`、`javascript`、`tsx` 追加并行服务器 `"winc-i18n-hint-lsp"`（保留原有主服务器如 `vue-language-server --stdio` / `typescript-language-server --stdio` 为数组第一项，不覆盖其他已有配置）。
+3. 校验 `config.json` 为合法 JSON，然后告诉我重启 Winc 即可生效。
+```
+
+### 方式二：手动安装
+
 1. 全局安装 LSP 服务端命令（需 Node.js 18+）：
    ```bash
    npm install -g github:Aililyer/winc-i18n-hint

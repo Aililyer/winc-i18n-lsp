@@ -15,6 +15,21 @@ Lightweight, zero-dependency i18n LSP plugin for [Winc](https://winc.si/), inspi
 
 ## Installation
 
+### Option 1: One-click setup via AI Agent (Recommended)
+
+Copy and paste this prompt into your AI coding agent (Antigravity / Claude Code / Codex / Cursor, etc.):
+
+```text
+Please install and configure the Winc plugin winc-i18n-hint (https://github.com/Aililyer/winc-i18n-hint):
+1. Verify Node.js >= 18, run `npm install -g github:Aililyer/winc-i18n-hint`, and verify `winc-i18n-hint-lsp` is available in PATH.
+2. Locate Winc's `config.json` (Windows: %APPDATA%\winc\config.json, macOS: ~/Library/Application Support/winc/config.json, Linux: ~/.config/winc/config.json) and minimally update it while preserving all existing settings:
+   - Enable `lsp.enabled = true` and `lsp.inlayHints = true`.
+   - Under `lsp.commands`, add `"winc-i18n-hint-lsp"` in parallel for `vue`, `typescript`, `javascript`, and `tsx` (keep existing primary servers such as `vue-language-server --stdio` / `typescript-language-server --stdio` first in each array).
+3. Validate `config.json` is valid JSON, then let me know to restart Winc.
+```
+
+### Option 2: Manual Installation
+
 1. Install the LSP server CLI globally (requires Node.js 18+):
    ```bash
    npm install -g github:Aililyer/winc-i18n-hint
