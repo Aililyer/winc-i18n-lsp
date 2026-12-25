@@ -1,4 +1,4 @@
-# winc-i18n-hint
+# winc-i18n-lsp
 
 English · [简体中文](README.zh-CN.md)
 
@@ -20,11 +20,11 @@ Lightweight, zero-dependency i18n LSP plugin for [Winc](https://winc.si/), inspi
 Copy and paste this prompt into your AI coding agent (Antigravity / Claude Code / Codex / Cursor, etc.):
 
 ```text
-Please install and configure the Winc plugin winc-i18n-hint (https://github.com/Aililyer/winc-i18n-hint):
-1. Verify Node.js >= 18, run `npm install -g github:Aililyer/winc-i18n-hint`, and verify `winc-i18n-hint-lsp` is available in PATH.
+Please install and configure the Winc plugin winc-i18n-lsp (https://github.com/Aililyer/winc-i18n-lsp):
+1. Verify Node.js >= 18, run `npm install -g github:Aililyer/winc-i18n-lsp`, and verify `winc-i18n-lsp` is available in PATH.
 2. Locate Winc's `config.json` (Windows: %APPDATA%\winc\config.json, macOS: ~/Library/Application Support/winc/config.json, Linux: ~/.config/winc/config.json) and minimally update it while preserving all existing settings:
    - Enable `lsp.enabled = true` and `lsp.inlayHints = true`.
-   - Under `lsp.commands`, add `"winc-i18n-hint-lsp"` in parallel for `vue`, `typescript`, `javascript`, and `tsx` (keep existing primary servers such as `vue-language-server --stdio` / `typescript-language-server --stdio` first in each array).
+   - Under `lsp.commands`, add `"winc-i18n-lsp"` in parallel for `vue`, `typescript`, `javascript`, and `tsx` (keep existing primary servers such as `vue-language-server --stdio` / `typescript-language-server --stdio` first in each array).
 3. Validate `config.json` is valid JSON, then let me know to restart Winc.
 ```
 
@@ -32,16 +32,16 @@ Please install and configure the Winc plugin winc-i18n-hint (https://github.com/
 
 1. Install the LSP server CLI globally (requires Node.js 18+):
    ```bash
-   npm install -g github:Aililyer/winc-i18n-hint
+   npm install -g github:Aililyer/winc-i18n-lsp
    ```
 2. In Winc, enable **Settings → Modules → Language Server** and **Settings → Language Server → Inlay Hints** (`lsp.inlayHints: true`).
-3. Install the plugin from Winc Registry (or **Settings → Plugins → Add Plugin → Install from Git URL** with `https://github.com/Aililyer/winc-i18n-hint`).
-4. To run alongside `vue-language-server` / `typescript-language-server`, add `winc-i18n-hint-lsp` in **Settings → Language Server → Add Server...** or via `lsp.commands` in `config.json`.
+3. Install the plugin from Winc Registry (or **Settings → Plugins → Add Plugin → Install from Git URL** with `https://github.com/Aililyer/winc-i18n-lsp`).
+4. To run alongside `vue-language-server` / `typescript-language-server`, add `winc-i18n-lsp` in **Settings → Language Server → Add Server...** or via `lsp.commands` in `config.json`.
 
 ## Repository Layout
 
-- `server/`: Zero-dependency Node.js ESM LSP server (`winc-i18n-hint-lsp`)
-- `plugins/i18n-hint/`: Winc v1 declarative plugin manifest, locales, and documentation
+- `server/`: Zero-dependency Node.js ESM LSP server (`winc-i18n-lsp`)
+- `plugins/i18n-lsp/`: Winc v1 declarative plugin manifest, locales, and documentation
 - `tests/`: Portable end-to-end tests (`npm test`)
 
 ## Development & Verification

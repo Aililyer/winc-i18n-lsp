@@ -1,4 +1,4 @@
-# i18n Hint（国际化行内翻译）
+# i18n 国际化
 
 [English](README.md) · 简体中文
 
@@ -18,26 +18,26 @@
 直接复制发给你的 AI 编程助手（Antigravity / Claude Code / Codex / Cursor 等），即可自动完成服务端安装与 Winc 并行配置：
 
 ```text
-请帮我安装并配置 Winc 插件 winc-i18n-hint（https://github.com/Aililyer/winc-i18n-hint）：
-1. 检查本机 Node.js 版本（需 >= 18），执行 `npm install -g github:Aililyer/winc-i18n-hint`，并验证 `winc-i18n-hint-lsp` 已在 PATH 中可用。
+请帮我安装并配置 Winc 插件 winc-i18n-lsp（https://github.com/Aililyer/winc-i18n-lsp）：
+1. 检查本机 Node.js 版本（需 >= 18），执行 `npm install -g github:Aililyer/winc-i18n-lsp`，并验证 `winc-i18n-lsp` 已在 PATH 中可用。
 2. 找到本机 Winc 配置文件（Windows: %APPDATA%\winc\config.json，macOS: ~/Library/Application Support/winc/config.json，Linux: ~/.config/winc/config.json），先备份原内容再做最小化更新：
    - 开启 `lsp.enabled = true` 与 `lsp.inlayHints = true`；
-   - 在 `lsp.commands` 中为 `vue`、`typescript`、`javascript`、`tsx` 追加并行服务器 `"winc-i18n-hint-lsp"`（保留原有主服务器如 `vue-language-server --stdio` / `typescript-language-server --stdio` 为数组第一项，不覆盖其他已有配置）。
+   - 在 `lsp.commands` 中为 `vue`、`typescript`、`javascript`、`tsx` 追加并行服务器 `"winc-i18n-lsp"`（保留原有主服务器如 `vue-language-server --stdio` / `typescript-language-server --stdio` 为数组第一项，不覆盖其他已有配置）。
 3. 校验 `config.json` 为合法 JSON，然后告诉我重启 Winc 即可生效。
 ```
 
 ## 运行依赖
 
 - [Node.js](https://nodejs.org/) 18+
-- 安装配套 LSP 命令 `winc-i18n-hint-lsp` 到全局 `PATH`：
+- 安装配套 LSP 命令 `winc-i18n-lsp` 到全局 `PATH`：
   ```bash
-  npm install -g github:Aililyer/winc-i18n-hint
+  npm install -g github:Aililyer/winc-i18n-lsp
   ```
 - Winc `>=0.3.978`，开启「设置 → 模块 → 语言服务器」及「设置 → 语言服务器 → 内联提示」（`lsp.inlayHints: true`）。
 
 ## 与 Vue / TypeScript 语言服务器并行运行
 
-Winc 支持同语言并行运行多个语言服务器。可在「设置 → 语言服务器」中为对应语言点击「添加服务器…」追加 `winc-i18n-hint-lsp`，或在 Winc 的 `config.json` 中配置 `lsp.commands`：
+Winc 支持同语言并行运行多个语言服务器。可在「设置 → 语言服务器」中为对应语言点击「添加服务器…」追加 `winc-i18n-lsp`，或在 Winc 的 `config.json` 中配置 `lsp.commands`：
 
 ```json
 {
@@ -45,10 +45,10 @@ Winc 支持同语言并行运行多个语言服务器。可在「设置 → 语�
     "enabled": true,
     "inlayHints": true,
     "commands": {
-      "vue": ["vue-language-server --stdio", "winc-i18n-hint-lsp"],
-      "typescript": ["typescript-language-server --stdio", "winc-i18n-hint-lsp"],
-      "javascript": ["typescript-language-server --stdio", "winc-i18n-hint-lsp"],
-      "tsx": ["typescript-language-server --stdio", "winc-i18n-hint-lsp"]
+      "vue": ["vue-language-server --stdio", "winc-i18n-lsp"],
+      "typescript": ["typescript-language-server --stdio", "winc-i18n-lsp"],
+      "javascript": ["typescript-language-server --stdio", "winc-i18n-lsp"],
+      "tsx": ["typescript-language-server --stdio", "winc-i18n-lsp"]
     }
   }
 }

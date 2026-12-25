@@ -1,7 +1,7 @@
 {
-  "plugin.name": "i18n Hint",
+  "plugin.name": "i18n",
   "plugin.description": "Inline i18n translation hints, multi-language hover, go-to-definition, missing key warnings, and key completion for Vue / TypeScript / JavaScript projects.",
-  "server.missing": "Install the LSP server first: npm install -g github:Aililyer/winc-i18n-hint (requires Node.js 18+).",
+  "server.missing": "Install the LSP server first: npm install -g github:Aililyer/winc-i18n-lsp (requires Node.js 18+).",
   "setting.languagePath.title": "Locale directory",
   "setting.languagePath.description": "Path to locale files relative to the workspace root (overridden by .winc/i18n.json or .vscode/settings.json i18n-mage settings).",
   "setting.displayLanguage.title": "Display language",

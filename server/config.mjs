@@ -207,34 +207,34 @@ function isValidEnvValue(value) {
 function loadFromEnv(env) {
   const result = {};
 
-  if (isValidEnvValue(env.I18N_HINT_LANGUAGE_PATH)) {
-    result.languagePath = env.I18N_HINT_LANGUAGE_PATH.trim();
+  if (isValidEnvValue(env.I18N_LSP_LANGUAGE_PATH)) {
+    result.languagePath = env.I18N_LSP_LANGUAGE_PATH.trim();
   }
-  if (isValidEnvValue(env.I18N_HINT_DISPLAY_LANGUAGE)) {
-    result.displayLanguage = env.I18N_HINT_DISPLAY_LANGUAGE.trim();
+  if (isValidEnvValue(env.I18N_LSP_DISPLAY_LANGUAGE)) {
+    result.displayLanguage = env.I18N_LSP_DISPLAY_LANGUAGE.trim();
   }
-  if (isValidEnvValue(env.I18N_HINT_NAMESPACE_STRATEGY)) {
-    const strategy = env.I18N_HINT_NAMESPACE_STRATEGY.trim();
+  if (isValidEnvValue(env.I18N_LSP_NAMESPACE_STRATEGY)) {
+    const strategy = env.I18N_LSP_NAMESPACE_STRATEGY.trim();
     if (strategy === 'full' || strategy === 'file' || strategy === 'none') {
       result.namespaceStrategy = strategy;
     }
   }
-  if (isValidEnvValue(env.I18N_HINT_IGNORED_PATHS)) {
-    result.ignoredPaths = env.I18N_HINT_IGNORED_PATHS.split(',')
+  if (isValidEnvValue(env.I18N_LSP_IGNORED_PATHS)) {
+    result.ignoredPaths = env.I18N_LSP_IGNORED_PATHS.split(',')
       .map((item) => item.trim())
       .filter(Boolean);
   }
-  if (isValidEnvValue(env.I18N_HINT_MAX_LENGTH)) {
-    const num = Number.parseInt(env.I18N_HINT_MAX_LENGTH, 10);
+  if (isValidEnvValue(env.I18N_LSP_MAX_LENGTH)) {
+    const num = Number.parseInt(env.I18N_LSP_MAX_LENGTH, 10);
     if (Number.isFinite(num) && num >= 8 && num <= 200) {
       result.maxHintLength = num;
     }
   }
-  if (isValidEnvValue(env.I18N_HINT_ENABLE_DIAGNOSTICS)) {
-    result.enableDiagnostics = parseBoolean(env.I18N_HINT_ENABLE_DIAGNOSTICS, true);
+  if (isValidEnvValue(env.I18N_LSP_ENABLE_DIAGNOSTICS)) {
+    result.enableDiagnostics = parseBoolean(env.I18N_LSP_ENABLE_DIAGNOSTICS, true);
   }
-  if (isValidEnvValue(env.I18N_HINT_ENABLE_COMPLETION)) {
-    result.enableCompletion = parseBoolean(env.I18N_HINT_ENABLE_COMPLETION, true);
+  if (isValidEnvValue(env.I18N_LSP_ENABLE_COMPLETION)) {
+    result.enableCompletion = parseBoolean(env.I18N_LSP_ENABLE_COMPLETION, true);
   }
 
   return result;

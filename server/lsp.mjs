@@ -240,7 +240,7 @@ function publishDiagnosticsForUri(uri) {
       diagnostics.push({
         range: usage.keyRange,
         severity: DIAGNOSTIC_SEVERITY_WARNING,
-        source: 'i18n-hint',
+        source: 'i18n-lsp',
         code: 'missing-key',
         message: `未定义的 i18n 词条: "${resolvedKey}"`,
       });
@@ -248,7 +248,7 @@ function publishDiagnosticsForUri(uri) {
       diagnostics.push({
         range: usage.keyRange,
         severity: DIAGNOSTIC_SEVERITY_WARNING,
-        source: 'i18n-hint',
+        source: 'i18n-lsp',
         code: 'empty-translation',
         message: `i18n 词条 "${resolvedKey}" 在 ${displayHit.locale} 中的译文为空`,
       });
@@ -555,7 +555,7 @@ function handleMessage(message) {
           },
         },
         serverInfo: {
-          name: 'winc-i18n-hint',
+          name: 'winc-i18n-lsp',
           version: '0.1.0',
         },
       });

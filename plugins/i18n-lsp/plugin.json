@@ -1,0 +1,215 @@
+{
+  "$schema": "https://winc.si/schema/plugin.schema.json",
+  "manifestVersion": 1,
+  "type": "declarative",
+  "id": "aililyer.i18n-lsp",
+  "name": "%plugin.name%",
+  "version": "0.1.0",
+  "winc": ">=0.3.978",
+  "license": "MIT",
+  "description": "%plugin.description%",
+  "permissions": [
+    {
+      "kind": "process",
+      "command": "winc-i18n-lsp"
+    },
+    {
+      "kind": "process",
+      "command": "winc-i18n-lsp.cmd"
+    }
+  ],
+  "requires": [
+    {
+      "program": "winc-i18n-lsp",
+      "message": "%server.missing%",
+      "url": "https://github.com/Aililyer/winc-i18n-lsp"
+    }
+  ],
+  "contributes": {
+    "settings": [
+      {
+        "key": "languagePath",
+        "title": "%setting.languagePath.title%",
+        "description": "%setting.languagePath.description%",
+        "type": "string",
+        "default": "src/locales/lang",
+        "placeholder": "src/locales/lang"
+      },
+      {
+        "key": "displayLanguage",
+        "title": "%setting.displayLanguage.title%",
+        "description": "%setting.displayLanguage.description%",
+        "type": "string",
+        "default": "zh_CN",
+        "placeholder": "zh_CN"
+      },
+      {
+        "key": "namespaceStrategy",
+        "title": "%setting.namespaceStrategy.title%",
+        "description": "%setting.namespaceStrategy.description%",
+        "type": "choice",
+        "options": ["full", "file", "none"],
+        "optionLabels": [
+          "%setting.namespaceStrategy.full%",
+          "%setting.namespaceStrategy.file%",
+          "%setting.namespaceStrategy.none%"
+        ],
+        "default": "full"
+      },
+      {
+        "key": "ignoredPaths",
+        "title": "%setting.ignoredPaths.title%",
+        "description": "%setting.ignoredPaths.description%",
+        "type": "string",
+        "default": "",
+        "placeholder": "src/locales/lang/zh_CN.ts, src/locales/lang/en_US.ts"
+      },
+      {
+        "key": "maxHintLength",
+        "title": "%setting.maxHintLength.title%",
+        "description": "%setting.maxHintLength.description%",
+        "type": "number",
+        "integer": true,
+        "min": 8,
+        "max": 200,
+        "default": 30
+      },
+      {
+        "key": "enableDiagnostics",
+        "title": "%setting.enableDiagnostics.title%",
+        "description": "%setting.enableDiagnostics.description%",
+        "type": "boolean",
+        "default": true
+      },
+      {
+        "key": "enableCompletion",
+        "title": "%setting.enableCompletion.title%",
+        "description": "%setting.enableCompletion.description%",
+        "type": "boolean",
+        "default": true
+      }
+    ],
+    "languageServers": [
+      {
+        "language": "vue",
+        "command": "winc-i18n-lsp.cmd",
+        "platforms": ["windows"],
+        "localBin": ["node_modules/.bin"],
+        "env": {
+          "I18N_LSP_LANGUAGE_PATH": "${setting:languagePath}",
+          "I18N_LSP_DISPLAY_LANGUAGE": "${setting:displayLanguage}",
+          "I18N_LSP_NAMESPACE_STRATEGY": "${setting:namespaceStrategy}",
+          "I18N_LSP_IGNORED_PATHS": "${setting:ignoredPaths}",
+          "I18N_LSP_MAX_LENGTH": "${setting:maxHintLength}",
+          "I18N_LSP_ENABLE_DIAGNOSTICS": "${setting:enableDiagnostics}",
+          "I18N_LSP_ENABLE_COMPLETION": "${setting:enableCompletion}"
+        }
+      },
+      {
+        "language": "vue",
+        "command": "winc-i18n-lsp",
+        "platforms": ["linux", "macos"],
+        "localBin": ["node_modules/.bin"],
+        "env": {
+          "I18N_LSP_LANGUAGE_PATH": "${setting:languagePath}",
+          "I18N_LSP_DISPLAY_LANGUAGE": "${setting:displayLanguage}",
+          "I18N_LSP_NAMESPACE_STRATEGY": "${setting:namespaceStrategy}",
+          "I18N_LSP_IGNORED_PATHS": "${setting:ignoredPaths}",
+          "I18N_LSP_MAX_LENGTH": "${setting:maxHintLength}",
+          "I18N_LSP_ENABLE_DIAGNOSTICS": "${setting:enableDiagnostics}",
+          "I18N_LSP_ENABLE_COMPLETION": "${setting:enableCompletion}"
+        }
+      },
+      {
+        "language": "typescript",
+        "command": "winc-i18n-lsp.cmd",
+        "platforms": ["windows"],
+        "localBin": ["node_modules/.bin"],
+        "env": {
+          "I18N_LSP_LANGUAGE_PATH": "${setting:languagePath}",
+          "I18N_LSP_DISPLAY_LANGUAGE": "${setting:displayLanguage}",
+          "I18N_LSP_NAMESPACE_STRATEGY": "${setting:namespaceStrategy}",
+          "I18N_LSP_IGNORED_PATHS": "${setting:ignoredPaths}",
+          "I18N_LSP_MAX_LENGTH": "${setting:maxHintLength}",
+          "I18N_LSP_ENABLE_DIAGNOSTICS": "${setting:enableDiagnostics}",
+          "I18N_LSP_ENABLE_COMPLETION": "${setting:enableCompletion}"
+        }
+      },
+      {
+        "language": "typescript",
+        "command": "winc-i18n-lsp",
+        "platforms": ["linux", "macos"],
+        "localBin": ["node_modules/.bin"],
+        "env": {
+          "I18N_LSP_LANGUAGE_PATH": "${setting:languagePath}",
+          "I18N_LSP_DISPLAY_LANGUAGE": "${setting:displayLanguage}",
+          "I18N_LSP_NAMESPACE_STRATEGY": "${setting:namespaceStrategy}",
+          "I18N_LSP_IGNORED_PATHS": "${setting:ignoredPaths}",
+          "I18N_LSP_MAX_LENGTH": "${setting:maxHintLength}",
+          "I18N_LSP_ENABLE_DIAGNOSTICS": "${setting:enableDiagnostics}",
+          "I18N_LSP_ENABLE_COMPLETION": "${setting:enableCompletion}"
+        }
+      },
+      {
+        "language": "javascript",
+        "command": "winc-i18n-lsp.cmd",
+        "platforms": ["windows"],
+        "localBin": ["node_modules/.bin"],
+        "env": {
+          "I18N_LSP_LANGUAGE_PATH": "${setting:languagePath}",
+          "I18N_LSP_DISPLAY_LANGUAGE": "${setting:displayLanguage}",
+          "I18N_LSP_NAMESPACE_STRATEGY": "${setting:namespaceStrategy}",
+          "I18N_LSP_IGNORED_PATHS": "${setting:ignoredPaths}",
+          "I18N_LSP_MAX_LENGTH": "${setting:maxHintLength}",
+          "I18N_LSP_ENABLE_DIAGNOSTICS": "${setting:enableDiagnostics}",
+          "I18N_LSP_ENABLE_COMPLETION": "${setting:enableCompletion}"
+        }
+      },
+      {
+        "language": "javascript",
+        "command": "winc-i18n-lsp",
+        "platforms": ["linux", "macos"],
+        "localBin": ["node_modules/.bin"],
+        "env": {
+          "I18N_LSP_LANGUAGE_PATH": "${setting:languagePath}",
+          "I18N_LSP_DISPLAY_LANGUAGE": "${setting:displayLanguage}",
+          "I18N_LSP_NAMESPACE_STRATEGY": "${setting:namespaceStrategy}",
+          "I18N_LSP_IGNORED_PATHS": "${setting:ignoredPaths}",
+          "I18N_LSP_MAX_LENGTH": "${setting:maxHintLength}",
+          "I18N_LSP_ENABLE_DIAGNOSTICS": "${setting:enableDiagnostics}",
+          "I18N_LSP_ENABLE_COMPLETION": "${setting:enableCompletion}"
+        }
+      },
+      {
+        "language": "tsx",
+        "command": "winc-i18n-lsp.cmd",
+        "platforms": ["windows"],
+        "localBin": ["node_modules/.bin"],
+        "env": {
+          "I18N_LSP_LANGUAGE_PATH": "${setting:languagePath}",
+          "I18N_LSP_DISPLAY_LANGUAGE": "${setting:displayLanguage}",
+          "I18N_LSP_NAMESPACE_STRATEGY": "${setting:namespaceStrategy}",
+          "I18N_LSP_IGNORED_PATHS": "${setting:ignoredPaths}",
+          "I18N_LSP_MAX_LENGTH": "${setting:maxHintLength}",
+          "I18N_LSP_ENABLE_DIAGNOSTICS": "${setting:enableDiagnostics}",
+          "I18N_LSP_ENABLE_COMPLETION": "${setting:enableCompletion}"
+        }
+      },
+      {
+        "language": "tsx",
+        "command": "winc-i18n-lsp",
+        "platforms": ["linux", "macos"],
+        "localBin": ["node_modules/.bin"],
+        "env": {
+          "I18N_LSP_LANGUAGE_PATH": "${setting:languagePath}",
+          "I18N_LSP_DISPLAY_LANGUAGE": "${setting:displayLanguage}",
+          "I18N_LSP_NAMESPACE_STRATEGY": "${setting:namespaceStrategy}",
+          "I18N_LSP_IGNORED_PATHS": "${setting:ignoredPaths}",
+          "I18N_LSP_MAX_LENGTH": "${setting:maxHintLength}",
+          "I18N_LSP_ENABLE_DIAGNOSTICS": "${setting:enableDiagnostics}",
+          "I18N_LSP_ENABLE_COMPLETION": "${setting:enableCompletion}"
+        }
+      }
+    ]
+  }
+}

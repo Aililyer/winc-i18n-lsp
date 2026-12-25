@@ -1,4 +1,4 @@
-# i18n Hint
+# i18n
 
 English · [简体中文](README.zh-CN.md)
 
@@ -18,26 +18,26 @@ Lightweight, zero-dependency i18n LSP plugin for [Winc](https://winc.si/), inspi
 Copy and paste this prompt into your AI coding agent (Antigravity / Claude Code / Codex / Cursor, etc.):
 
 ```text
-Please install and configure the Winc plugin winc-i18n-hint (https://github.com/Aililyer/winc-i18n-hint):
-1. Verify Node.js >= 18, run `npm install -g github:Aililyer/winc-i18n-hint`, and verify `winc-i18n-hint-lsp` is available in PATH.
+Please install and configure the Winc plugin winc-i18n-lsp (https://github.com/Aililyer/winc-i18n-lsp):
+1. Verify Node.js >= 18, run `npm install -g github:Aililyer/winc-i18n-lsp`, and verify `winc-i18n-lsp` is available in PATH.
 2. Locate Winc's `config.json` (Windows: %APPDATA%\winc\config.json, macOS: ~/Library/Application Support/winc/config.json, Linux: ~/.config/winc/config.json) and minimally update it while preserving all existing settings:
    - Enable `lsp.enabled = true` and `lsp.inlayHints = true`.
-   - Under `lsp.commands`, add `"winc-i18n-hint-lsp"` in parallel for `vue`, `typescript`, `javascript`, and `tsx` (keep existing primary servers such as `vue-language-server --stdio` / `typescript-language-server --stdio` first in each array).
+   - Under `lsp.commands`, add `"winc-i18n-lsp"` in parallel for `vue`, `typescript`, `javascript`, and `tsx` (keep existing primary servers such as `vue-language-server --stdio` / `typescript-language-server --stdio` first in each array).
 3. Validate `config.json` is valid JSON, then let me know to restart Winc.
 ```
 
 ## Requirements
 
 - [Node.js](https://nodejs.org/) 18+
-- `winc-i18n-hint-lsp` available in `PATH`:
+- `winc-i18n-lsp` available in `PATH`:
   ```bash
-  npm install -g github:Aililyer/winc-i18n-hint
+  npm install -g github:Aililyer/winc-i18n-lsp
   ```
 - Winc `>=0.3.978` with **Settings → Modules → Language Server** and **Settings → Language Server → Inlay Hints** (`lsp.inlayHints: true`) enabled.
 
 ## Running Alongside Vue / TypeScript Language Servers
 
-Winc supports running multiple language servers concurrently per language. To keep `vue-language-server` or `typescript-language-server` as the primary server while enabling i18n hints in parallel, add `winc-i18n-hint-lsp` in **Settings → Language Server → Add Server...** or configure `lsp.commands` in Winc's `config.json`:
+Winc supports running multiple language servers concurrently per language. To keep `vue-language-server` or `typescript-language-server` as the primary server while enabling i18n hints in parallel, add `winc-i18n-lsp` in **Settings → Language Server → Add Server...** or configure `lsp.commands` in Winc's `config.json`:
 
 ```json
 {
@@ -45,10 +45,10 @@ Winc supports running multiple language servers concurrently per language. To ke
     "enabled": true,
     "inlayHints": true,
     "commands": {
-      "vue": ["vue-language-server --stdio", "winc-i18n-hint-lsp"],
-      "typescript": ["typescript-language-server --stdio", "winc-i18n-hint-lsp"],
-      "javascript": ["typescript-language-server --stdio", "winc-i18n-hint-lsp"],
-      "tsx": ["typescript-language-server --stdio", "winc-i18n-hint-lsp"]
+      "vue": ["vue-language-server --stdio", "winc-i18n-lsp"],
+      "typescript": ["typescript-language-server --stdio", "winc-i18n-lsp"],
+      "javascript": ["typescript-language-server --stdio", "winc-i18n-lsp"],
+      "tsx": ["typescript-language-server --stdio", "winc-i18n-lsp"]
     }
   }
 }

@@ -1,5 +1,5 @@
 /**
- * winc-i18n-hint 便携端到端测试套件（不依赖外部特定项目路径，直接通过 node --test 运行）。
+ * winc-i18n-lsp 便携端到端测试套件（不依赖外部特定项目路径，直接通过 node --test 运行）。
  * 覆盖：三层配置加载、TS/JSON 词条静态解析、.vue 模板与脚本扫描、LSP stdio 全协议交互与热更新。
  */
 
@@ -23,7 +23,7 @@ const LSP_ENTRY = path.resolve(__dirname, '../server/lsp.mjs');
  * @returns {string} 临时工作区根目录
  */
 function createFixtureWorkspace() {
-  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'winc-i18n-hint-test-'));
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'winc-i18n-lsp-test-'));
 
   fs.mkdirSync(path.join(root, '.vscode'), { recursive: true });
   fs.mkdirSync(path.join(root, 'src', 'locales', 'lang', 'zh_CN', 'pcs'), { recursive: true });

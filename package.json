@@ -1,16 +1,16 @@
 {
-  "name": "winc-i18n-hint",
+  "name": "winc-i18n-lsp",
   "version": "0.1.0",
   "description": "Lightweight zero-dependency i18n LSP plugin for Winc (inline translation hints, hover, go-to-definition, diagnostics, completion).",
   "type": "module",
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "https://github.com/Aililyer/winc-i18n-hint.git"
+    "url": "https://github.com/Aililyer/winc-i18n-lsp.git"
   },
-  "homepage": "https://github.com/Aililyer/winc-i18n-hint#readme",
+  "homepage": "https://github.com/Aililyer/winc-i18n-lsp#readme",
   "bugs": {
-    "url": "https://github.com/Aililyer/winc-i18n-hint/issues"
+    "url": "https://github.com/Aililyer/winc-i18n-lsp/issues"
   },
   "keywords": [
     "winc",
@@ -21,7 +21,7 @@
     "inlay-hints"
   ],
   "bin": {
-    "winc-i18n-hint-lsp": "./server/lsp.mjs"
+    "winc-i18n-lsp": "./server/lsp.mjs"
   },
   "files": [
     "server/",

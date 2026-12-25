@@ -1,7 +1,7 @@
 {
-  "plugin.name": "i18n Hint（国际化行内翻译）",
+  "plugin.name": "i18n 国际化",
   "plugin.description": "为 Vue / TypeScript / JavaScript 项目提供 i18n key 行内翻译提示、多语言悬停对照、跳转到词条定义、缺失 key 警告与引号内补全。",
-  "server.missing": "请先安装配套 LSP 服务：npm install -g github:Aililyer/winc-i18n-hint（需 Node.js 18+）。",
+  "server.missing": "请先安装配套 LSP 服务：npm install -g github:Aililyer/winc-i18n-lsp（需 Node.js 18+）。",
   "setting.languagePath.title": "语言包目录",
   "setting.languagePath.description": "相对项目根目录的语言包路径（优先读取项目内 .winc/i18n.json 或 .vscode/settings.json 的 i18n-mage.* 配置）。",
   "setting.displayLanguage.title": "显示语言",
