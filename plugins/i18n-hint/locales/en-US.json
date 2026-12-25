@@ -1,0 +1,22 @@
+{
+  "plugin.name": "i18n Hint",
+  "plugin.description": "Inline i18n translation hints, multi-language hover, go-to-definition, missing key warnings, and key completion for Vue / TypeScript / JavaScript projects.",
+  "server.missing": "Install the LSP server first: npm install -g github:Aililyer/winc-i18n-hint (requires Node.js 18+).",
+  "setting.languagePath.title": "Locale directory",
+  "setting.languagePath.description": "Path to locale files relative to the workspace root (overridden by .winc/i18n.json or .vscode/settings.json i18n-mage settings).",
+  "setting.displayLanguage.title": "Display language",
+  "setting.displayLanguage.description": "Default locale code shown in inline hints (e.g. zh_CN, zh-CN, en_US).",
+  "setting.namespaceStrategy.title": "Namespace strategy",
+  "setting.namespaceStrategy.description": "How file paths under each locale folder map to i18n key prefixes.",
+  "setting.namespaceStrategy.full": "Full path (dir.file.key)",
+  "setting.namespaceStrategy.file": "File name only (file.key)",
+  "setting.namespaceStrategy.none": "No file prefix (key)",
+  "setting.ignoredPaths.title": "Ignored paths",
+  "setting.ignoredPaths.description": "Comma-separated relative paths to ignore (top-level locale aggregator files like zh_CN.ts are ignored automatically when a matching folder exists).",
+  "setting.maxHintLength.title": "Max inline hint length",
+  "setting.maxHintLength.description": "Maximum number of characters shown in inline translation hints before truncating with an ellipsis.",
+  "setting.enableDiagnostics.title": "Warn on missing keys",
+  "setting.enableDiagnostics.description": "Report warnings for undefined or empty i18n keys.",
+  "setting.enableCompletion.title": "Enable key completion",
+  "setting.enableCompletion.description": "Suggest matching i18n keys inside t('...') / $t('...') quotes."
+}

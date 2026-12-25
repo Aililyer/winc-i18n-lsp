@@ -1,0 +1,22 @@
+{
+  "plugin.name": "i18n Hint（国际化行内翻译）",
+  "plugin.description": "为 Vue / TypeScript / JavaScript 项目提供 i18n key 行内翻译提示、多语言悬停对照、跳转到词条定义、缺失 key 警告与引号内补全。",
+  "server.missing": "请先安装配套 LSP 服务：npm install -g github:Aililyer/winc-i18n-hint（需 Node.js 18+）。",
+  "setting.languagePath.title": "语言包目录",
+  "setting.languagePath.description": "相对项目根目录的语言包路径（优先读取项目内 .winc/i18n.json 或 .vscode/settings.json 的 i18n-mage.* 配置）。",
+  "setting.displayLanguage.title": "显示语言",
+  "setting.displayLanguage.description": "行内提示默认展示的语言标识（如 zh_CN、zh-CN、en_US）。",
+  "setting.namespaceStrategy.title": "命名空间策略",
+  "setting.namespaceStrategy.description": "语言子目录下的文件路径如何映射为 i18n key 前缀。",
+  "setting.namespaceStrategy.full": "完整路径（目录.文件名.键）",
+  "setting.namespaceStrategy.file": "仅文件名（文件名.键）",
+  "setting.namespaceStrategy.none": "无文件前缀（直接取键）",
+  "setting.ignoredPaths.title": "忽略路径",
+  "setting.ignoredPaths.description": "逗号分隔的相对忽略路径（当存在同名语言子目录时，顶层聚合文件如 zh_CN.ts 会自动跳过）。",
+  "setting.maxHintLength.title": "行内译文最大长度",
+  "setting.maxHintLength.description": "行内提示最多显示的字符数，超出部分自动截断并追加省略号。",
+  "setting.enableDiagnostics.title": "缺失 key 警告",
+  "setting.enableDiagnostics.description": "对未定义或译文为空的 i18n key 标出警告波浪线。",
+  "setting.enableCompletion.title": "引号内 key 补全",
+  "setting.enableCompletion.description": "仅在 t('...') / $t('...') 引号内触发词条补全，支持按 key 或译文筛选。"
+}
